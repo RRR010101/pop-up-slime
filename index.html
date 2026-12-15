@@ -135,7 +135,7 @@ summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:32px}
     <label for="snd">効果音 <select id="snd"><option value="on" selected>オン</option><option value="off">オフ</option></select></label>
   </div>
   <div>
-    <p class="lead" style="margin-bottom:6px">出会ったキャラ <b id="metN">1</b> / <span id="allN">9</span></p>
+    <p class="lead" style="margin-bottom:6px">出会ったキャラ <b id="metN">1</b> / <span id="allN">15</span></p>
     <div class="zukan" id="zukan"></div>
   </div>
   <details><summary>あそびかた</summary>
@@ -200,6 +200,43 @@ const CHARS=[
   back:`<path d="M200 106 V70" stroke="#495057" stroke-width="6"/><circle cx="200" cy="63" r="11" fill="#ff4f6d" stroke="#c92a2a" stroke-width="3"/>`,
   body:`<path d="M98 236 V122 Q98 104 116 104 H284 Q302 104 302 122 V236 Z" fill="url(#gBody)" stroke="#495057" stroke-width="3"/>${SHINE}
    <circle cx="116" cy="122" r="5" fill="#868e96"/><circle cx="284" cy="122" r="5" fill="#868e96"/><rect x="86" y="150" width="14" height="40" rx="4" fill="#868e96"/><rect x="300" y="150" width="14" height="40" rx="4" fill="#868e96"/>`},
+ // ===== 癒し系たち =====
+ {name:'ウサギ',ink:'#e64980',col:['#ffffff','#fff0f6','#f3c4d6'],
+  back:`<g transform="rotate(-14 165 100)"><ellipse cx="165" cy="58" rx="20" ry="52" fill="#fff" stroke="#eebfd0" stroke-width="3"/><ellipse cx="165" cy="62" rx="9" ry="38" fill="#ffc9de"/></g>
+   <g transform="rotate(14 235 100)"><ellipse cx="235" cy="58" rx="20" ry="52" fill="#fff" stroke="#eebfd0" stroke-width="3"/><ellipse cx="235" cy="62" rx="9" ry="38" fill="#ffc9de"/></g>`,
+  body:`<path d="${ROUND}" fill="url(#gBody)" stroke="#eebfd0" stroke-width="3"/>${SHINE}`,
+  front:`<path d="M193 172 h14 l-7 7 Z" fill="#ff8fab"/>`},
+ {name:'パンダ',ink:'#343a40',col:['#ffffff','#f8f9fa','#ced4da'],
+  back:`<circle cx="122" cy="104" r="28" fill="#212529"/><circle cx="278" cy="104" r="28" fill="#212529"/>`,
+  body:`<path d="${ROUND}" fill="url(#gBody)" stroke="#ced4da" stroke-width="2"/>${SHINE}
+   <ellipse cx="164" cy="164" rx="24" ry="30" fill="#212529" transform="rotate(25 164 164)"/><ellipse cx="236" cy="164" rx="24" ry="30" fill="#212529" transform="rotate(-25 236 164)"/>`,
+  front:`<ellipse cx="200" cy="178" rx="10" ry="6.5" fill="#212529"/>`},
+ {name:'ヒツジ',ink:'#b08968',col:['#fff4e6','#f3d9b9','#d9a066'],
+  eyes:`<path d="M154 158 q14 10 28 0 M218 158 q14 10 28 0" stroke="#1d2433" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  body:`<g fill="#fff" stroke="#e9ecef" stroke-width="3">${[[112,205,40],[104,155,38],[126,110,36],[168,86,36],[232,86,36],[274,110,36],[296,155,38],[288,205,40]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+   <circle cx="200" cy="140" r="80" fill="#fff"/><ellipse cx="200" cy="172" rx="66" ry="60" fill="url(#gBody)"/>
+   <path d="M160 116 q20 -22 40 -4 q20 -18 40 4" fill="#fff" stroke="#e9ecef" stroke-width="3"/>`,
+  front:`<g fill="#d9a066" stroke="#a5703d" stroke-width="3"><circle cx="126" cy="146" r="17"/><circle cx="274" cy="146" r="17"/></g>
+   <g stroke="#a5703d" stroke-width="2.5" fill="none"><circle cx="126" cy="146" r="7"/><circle cx="274" cy="146" r="7"/></g>
+   <path d="M194 176 q6 5 12 0" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+ {name:'カピバラ',ink:'#9c6b3f',col:['#d8b48a','#b0855a','#7d5a3a'],noMouth:true,
+  eyes:`<path d="M156 156 h26 a13 11 0 0 1 -26 0 Z M218 156 h26 a13 11 0 0 1 -26 0 Z" fill="#1d2433"/><path d="M152 154 h34 M214 154 h34" stroke="#6b4a2b" stroke-width="4" stroke-linecap="round"/>`,
+  back:`<circle cx="138" cy="106" r="13" fill="#8a6240"/><circle cx="262" cy="106" r="13" fill="#8a6240"/>`,
+  body:`<path d="M100 236 C94 150 124 98 200 98 C276 98 306 150 300 236 Z" fill="url(#gBody)"/>${SHINE}<ellipse cx="200" cy="194" rx="58" ry="36" fill="#a57a50"/>`,
+  front:`<ellipse cx="186" cy="184" rx="5" ry="7" fill="#4a3520"/><ellipse cx="214" cy="184" rx="5" ry="7" fill="#4a3520"/>
+   <path d="M200 196 v10 M190 210 q10 6 20 0" stroke="#4a3520" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <circle cx="200" cy="86" r="20" fill="#ffd43b" stroke="#f59f00" stroke-width="3"/><circle cx="193" cy="80" r="4" fill="#fff" opacity=".6"/>
+   <path d="M200 66 q10 -10 18 -4 q-8 8 -18 4 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="1.5"/>`},
+ {name:'アザラシ',ink:'#5c7cfa',col:['#ffffff','#eef2f6','#c5d0dc'],noMouth:true,
+  body:`<path d="${ROUND}" fill="url(#gBody)" stroke="#c5d0dc" stroke-width="3"/>${SHINE}`,
+  front:`<ellipse cx="189" cy="184" rx="13" ry="10" fill="#fff" stroke="#ced4da" stroke-width="2"/><ellipse cx="211" cy="184" rx="13" ry="10" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+   <ellipse cx="200" cy="175" rx="8" ry="5.5" fill="#343a40"/>
+   <g fill="#adb5bd"><circle cx="184" cy="184" r="1.6"/><circle cx="190" cy="189" r="1.6"/><circle cx="210" cy="189" r="1.6"/><circle cx="216" cy="184" r="1.6"/></g>`},
+ {name:'おもち',ink:'#868e96',col:['#ffffff','#fbfaf4','#e3dfcf'],mouth:'M194 186 q6 6 12 0',
+  eyes:`<path d="M156 166 q12 -16 24 0 M220 166 q12 -16 24 0" stroke="#1d2433" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  body:`<path d="M80 236 C76 180 110 130 200 128 C290 130 324 180 320 236 Z" fill="url(#gBody)" stroke="#e3dfcf" stroke-width="3"/>
+   <ellipse cx="118" cy="190" rx="12" ry="7" fill="#fff" opacity=".9"/>`,
+  front:`<circle cx="266" cy="132" r="22" fill="#fff" stroke="#e3dfcf" stroke-width="3"/><ellipse cx="260" cy="126" rx="6" ry="4" fill="#fff"/>`},
 ];
 $('allN').textContent=CHARS.length;
 
@@ -209,6 +246,9 @@ const gem=(p,r,col)=>`<path d="M${p.x} ${p.y-r} L${p.x+r*.8} ${p.y} L${p.x} ${p.
 const paw=(x,y)=>`<g fill="#ffe8cc" opacity=".85"><ellipse cx="${x}" cy="${y+3}" rx="8" ry="6"/><circle cx="${x-8}" cy="${y-6}" r="3.2"/><circle cx="${x}" cy="${y-9}" r="3.2"/><circle cx="${x+8}" cy="${y-6}" r="3.2"/></g>`;
 const flake=(x,y,r)=>`<path d="M${x-r} ${y}h${2*r}M${x-r/2} ${y-r*.87}l${r} ${r*1.73}M${x+r/2} ${y-r*.87}l${-r} ${r*1.73}" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/>`;
 const label=(t,col,size=16)=>`<text x="200" y="416" text-anchor="middle" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" font-size="${size}" fill="${col}">${t}</text>`;
+const flower=(x,y,c)=>`<g>${[0,72,144,216,288].map(r=>`<circle cx="${x}" cy="${y-6}" r="4.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.5" fill="#fff3bf"/></g>`;
+const cloud=(x,y)=>`<g fill="#fff" opacity=".9"><circle cx="${x-9}" cy="${y+2}" r="7"/><circle cx="${x}" cy="${y-3}" r="9"/><circle cx="${x+10}" cy="${y+2}" r="7"/><rect x="${x-16}" y="${y+1}" width="32" height="8" rx="4"/></g>`;
+const leaf=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="4.5" fill="#2b8a3e" transform="rotate(${r} ${x} ${y})"/>`;
 const BARS=[
  // スライム：ふつうの木の樽
  {wood:['#7a3e1d','#c0773f','#d98c4c','#6b3418'],band:['#4a4f5c','#c9ced8','#3d414c'],stave:'#7a3e1d',stroke:'#4a230d',rim:'#3b1d0c'},
@@ -238,16 +278,33 @@ const BARS=[
  {wood:['#343a40','#ced4da','#f1f3f5','#343a40'],band:['#212529','#868e96','#212529'],stave:'#868e96',staveOp:.25,stroke:'#212529',rim:'#212529',
   deco:()=>[...Array(8)].map((_,k)=>{const t=.08+k*.12;const a=qp(222,262,t),b=qp(425,462,t);return `<circle cx="${a.x}" cy="${a.y}" r="3" fill="#dee2e6" stroke="#212529"/><circle cx="${b.x}" cy="${b.y}" r="3" fill="#dee2e6" stroke="#212529"/>`}).join('')
    +`<rect x="160" y="400" width="80" height="19" rx="4" fill="#ffd43b" stroke="#212529" stroke-width="2"/>`+label('ROBO-01','#212529',12).replace('y="416"','y="414"')},
+ // ウサギ：お花のバスケット
+ {wood:['#b8874a','#f0d19a','#f7deb0','#b8874a'],band:['#c2255c','#ffa8c5','#c2255c'],stave:'#a87a3e',staveOp:.6,staveW:3,stroke:'#8a6332',rim:'#5c3d1a',
+  deco:()=>flower(132,410,'#ff8fab')+flower(200,414,'#ffd43b')+flower(268,410,'#b197fc')},
+ // パンダ：たけの樽
+ {wood:['#2b8a3e','#69db7c','#8ce99a','#2b8a3e'],band:['#5c940d','#a9e34b','#5c940d'],stave:'#2f9e44',staveOp:.5,staveW:3,stroke:'#1e5e2a',rim:'#14401c',
+  deco:()=>leaf(140,408,-25)+leaf(158,414,20)+leaf(242,414,-20)+leaf(260,408,25)},
+ // ヒツジ：ふわふわ雲の樽
+ {wood:['#8f99d0','#d0d7ff','#e5e9ff','#8f99d0'],band:['#dee2e6','#ffffff','#dee2e6'],stave:'#ffffff',staveOp:.5,stroke:'#6f7bbf',rim:'#4c5598',
+  deco:()=>cloud(135,410)+cloud(265,410)+`<text x="200" y="418" text-anchor="middle" font-size="16" fill="#ffd43b">☾</text>`},
+ // カピバラ：おんせんの桶（お湯があふれる）
+ {wood:['#b8925a','#ecd3a3','#f3e0b8','#b8925a'],band:['#7a4a1f','#d9a066','#7a4a1f'],stave:'#b08850',staveOp:.6,stroke:'#8a6a3a',rim:'#5c4325',drip:['#74c0fc','#d0ebff'],
+  deco:()=>label('♨','#e8590c',22).replace('y="416"','y="420"')},
+ // アザラシ：うみの樽
+ {wood:['#1864ab','#4dabf7','#74c0fc','#1864ab'],band:['#d0ebff','#ffffff','#d0ebff'],stave:'#1c7ed6',staveOp:.4,stroke:'#0b4f8a',rim:'#08375f',
+  deco:()=>`<path d="M120 414 q10 -8 20 0${' t20 0'.repeat(7)}" stroke="#fff" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round"/><g fill="none" stroke="#e7f5ff" stroke-width="2"><circle cx="150" cy="404" r="3.5"/><circle cx="246" cy="405" r="3"/><circle cx="256" cy="400" r="2"/></g>`},
+ // おもち：うす
+ {wood:['#4a3019','#8b5e34','#a47148','#4a3019'],band:['#3b2614','#6b4a2b','#3b2614'],stave:'#3b2614',staveOp:.4,staveW:3,stroke:'#2e1d0e',rim:'#1e1208',
+  deco:()=>label('もちつき','#ffe8cc',15)},
 ];
 CHARS.forEach((c,i)=>c.bar=BARS[i]);
 
+const EYES=`<ellipse cx="168" cy="160" rx="15" ry="19" fill="#fff"/><ellipse cx="232" cy="160" rx="15" ry="19" fill="#fff"/>
+      <circle cx="171" cy="164" r="9" fill="#1d2433"/><circle cx="229" cy="164" r="9" fill="#1d2433"/>
+      <circle cx="174" cy="160" r="3" fill="#fff"/><circle cx="232" cy="160" r="3" fill="#fff"/>`;
 function charaSvg(c){
   return `${c.back||''}${c.body}
-    <g id="eyes">
-      <ellipse cx="168" cy="160" rx="15" ry="19" fill="#fff"/><ellipse cx="232" cy="160" rx="15" ry="19" fill="#fff"/>
-      <circle cx="171" cy="164" r="9" fill="#1d2433"/><circle cx="229" cy="164" r="9" fill="#1d2433"/>
-      <circle cx="174" cy="160" r="3" fill="#fff"/><circle cx="232" cy="160" r="3" fill="#fff"/>
-    </g>
+    <g id="eyes">${c.eyes||EYES}</g>
     <g id="xeyes" visibility="hidden" stroke="#1d2433" stroke-width="5" stroke-linecap="round">
       <path d="M158 150 l20 20 M178 150 l-20 20 M222 150 l20 20 M242 150 l-20 20"/>
     </g>
@@ -366,9 +423,16 @@ const VOICES=[
  ()=>{tone(150,.25,'sine',.18,600);T(200,250,.3,'sine',.14,90);noise(.2,.1,400,1,150)},         // タコ：ぶにゅっ
  ()=>vib(700,1,'sine',.1,5,90,250),                                                              // オバケ：ひゅ〜どろろ
  ()=>{[880,660,990].forEach((f,k)=>T(k*110,f,.08,'square',.07));T(380,90,.4,'sawtooth',.1,40)}, // ロボ：ピピピガガ
+ ()=>{tone(500,.12,'sine',.12,1000);T(150,600,.12,'sine',.1,1200)},                             // ウサギ：ぴょんぴょん
+ ()=>[0,140,280].forEach(ms=>T(ms,220,.09,'triangle',.12,170)),                                  // パンダ：もぐもぐ
+ ()=>vib(420,.6,'sawtooth',.07,11,25,380),                                                       // ヒツジ：めぇ〜
+ ()=>{tone(700,.1,'sine',.1,500);T(140,650,.12,'sine',.08,480)},                                // カピバラ：ぷぃぷぃ
+ ()=>{tone(900,.25,'sine',.1,1400);T(260,1300,.3,'sine',.08,900)},                              // アザラシ：きゅ〜
+ ()=>vib(250,.6,'sine',.12,4,20,500),                                                            // おもち：ぷく〜
 ];
 // 樽が着地する音（f＝低い音, nf＝ザラっと感, ring＝響き）
-const LANDS=[{},{ring:1320},{ring:2600,rt:'sine'},{nf:700},{ring:2100,rt:'sine',nf:3000},{f:260,nf:2000},{f:120,nf:300},{ring:220,rt:'sine'},{ring:520,rt:'square',nf:1500}];
+const LANDS=[{},{ring:1320},{ring:2600,rt:'sine'},{nf:700},{ring:2100,rt:'sine',nf:3000},{f:260,nf:2000},{f:120,nf:300},{ring:220,rt:'sine'},{ring:520,rt:'square',nf:1500},
+ {f:150,nf:900},{f:200,nf:600,ring:700,rt:'sine'},{f:140,nf:400},{f:120,nf:2500},{f:150,nf:2200,ring:1600,rt:'sine'},{f:80,nf:250}];
 CHARS.forEach((c,i)=>{c.voice=VOICES[i];c.bar.land=LANDS[i]});
 // 飛ばしたあとのジングル
 const JINGLES=[[523,659,784,1047],[784,659,523,392],[659,784,880,1175,1319],[392,523,392,659],[1047,988,880,784,1047]];
